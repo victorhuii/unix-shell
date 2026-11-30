@@ -6,6 +6,7 @@ class Tests(unittest.TestCase):
  def test_quotes_escaping_empty_arguments_and_literal_operators(self):
   r=self.run_shell('printf "<%s>\\n" "two words" \'\' \'a|b\' a\\ b\n');self.assertEqual(r.returncode,0);self.assertEqual(r.stdout,'<two words>\n<>\n<a|b>\n<a b>\n')
  def test_pipeline_exceeds_pipe_capacity_without_deadlock(self):
+  child=self.run_shell('cat\nchild input\n');self.assertEqual(child.stdout,'child input\n');self.assertEqual(child.returncode,0)
   r=self.run_shell('seq 1 30000 | wc -l\n');self.assertEqual(r.returncode,0);self.assertEqual(int(r.stdout),30000)
  def test_redirections_append_stderr_and_builtin_fd_restore(self):
   with tempfile.TemporaryDirectory() as d:

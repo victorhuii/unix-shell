@@ -297,6 +297,8 @@ failure:
 }
 int main(void) {
   int interactive = isatty(0), last = 0, leave = 0;
+  /* Do not read script bytes ahead of a child that inherits descriptor zero. */
+  setvbuf(stdin, NULL, _IONBF, 0);
   signal(SIGINT, SIG_IGN);
   signal(SIGQUIT, SIG_IGN);
   char line[8194];
