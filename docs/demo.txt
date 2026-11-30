@@ -1,0 +1,13 @@
+Captured real noninteractive run.
+
+Input:
+printf "hello world\n" | tr a-z A-Z
+printf "[%s]\n" "two words" ''
+exit 7
+
+Output:
+HELLO WORLD
+[two words]
+[]
+
+Exit status: 7
