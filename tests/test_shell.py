@@ -21,3 +21,12 @@ class Tests(unittest.TestCase):
  def test_redirection_order(self):
   with tempfile.TemporaryDirectory() as d:
    r=self.run_shell('printf x > first > second\n',d);self.assertEqual(r.returncode,0);self.assertEqual(Path(d,'first').read_text(),'');self.assertEqual(Path(d,'second').read_text(),'x')
+
+ def test_unsupported_operators_fail_instead_of_becoming_redirection_paths(self):
+  with tempfile.TemporaryDirectory() as d:
+   for command in ['echo hi 2>&1\n','echo hi && echo bad\n','echo hi; echo bad\n']:
+    r=self.run_shell(command,d);self.assertEqual(r.returncode,2);self.assertEqual(r.stdout,'')
+   self.assertFalse(Path(d,'&1').exists())
+  env={k:v for k,v in os.environ.items() if k!='HOME'}
+  r=subprocess.run([str(BIN)],input='cd\n',text=True,capture_output=True,env=env)
+  self.assertEqual(r.returncode,1);self.assertIn('HOME is not set',r.stderr)

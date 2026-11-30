@@ -28,7 +28,7 @@ Supports single/double quotes, backslash escapes, empty arguments, pipelines, <,
 
 ## Verification
 
-6 integration tests pass using real sockets/processes. Independent decoding/client behavior and failure cases are described in [verification](docs/VERIFICATION.md). No benchmark or production deployment is claimed.
+7 integration tests pass using real sockets/processes. Independent decoding/client behavior and failure cases are described in [verification](docs/VERIFICATION.md). No benchmark or production deployment is claimed.
 
 ## References and attribution
 

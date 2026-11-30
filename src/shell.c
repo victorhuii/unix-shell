@@ -57,6 +57,8 @@ static int lex(char *line, Token *tokens) {
     int quote = 0;
     while (*p) {
       char c = *p;
+      if (!quote && (c == '&' || c == ';'))
+        return -1;
       if (!quote && (c == ' ' || c == '\t' || c == '\n' || c == '|' ||
                      c == '<' || c == '>'))
         break;
@@ -156,13 +158,21 @@ static int builtin(Command *c, int last, int *leave) {
       return 1;
     }
     const char *path = c->argc == 2 ? c->argv[1] : getenv("HOME");
-    if (!path || chdir(path)) {
+    if (!path) {
+      fputs("cd: HOME is not set\n", stderr);
+      return 1;
+    }
+    if (chdir(path)) {
       perror("cd");
       return 1;
     }
     return 0;
   }
   if (!strcmp(c->argv[0], "pwd")) {
+    if (c->argc != 1) {
+      fputs("pwd: arguments unsupported\n", stderr);
+      return 1;
+    }
     char *p = getcwd(NULL, 0);
     if (!p) {
       perror("pwd");

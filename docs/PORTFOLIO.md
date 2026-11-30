@@ -14,7 +14,7 @@ Lexing versus parsing, argv construction, process creation, descriptor inheritan
 
 ## Resume evidence
 
-- Built a standalone C infrastructure tool with 6 real-OS integration checks, bounded inputs and explicit failure handling.
+- Built a standalone C infrastructure tool with 7 real-OS integration checks, bounded inputs and explicit failure handling.
 - Implemented and tested pipeline and ordered redirections and dup2 and execvp with documented limits.
 
 [Captured run](demo.txt) · [Verification](VERIFICATION.md) · [Generated result figure](assets/verification.svg). This figure summarizes test evidence; it is not a browser screenshot or performance benchmark.
