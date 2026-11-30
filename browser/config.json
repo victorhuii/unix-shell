@@ -1,0 +1,6 @@
+{
+  "repo": "unix-shell",
+  "title": "Mini Unix Shell",
+  "description": "Parse a command with the original C lexer and pipeline parser.",
+  "example": "printf \"hello world\\n\" | tr a-z A-Z > output.txt"
+}

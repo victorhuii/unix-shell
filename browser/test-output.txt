@@ -1,0 +1,19 @@
+Native integration checks (local macOS)
+$ make test
+python3 -m unittest discover -s tests -v
+test_cd_parent_and_pipeline_builtin_isolation (test_shell.Tests.test_cd_parent_and_pipeline_builtin_isolation) ... ok
+test_errors_exit_status_and_no_execution_of_bad_syntax (test_shell.Tests.test_errors_exit_status_and_no_execution_of_bad_syntax) ... ok
+test_pipeline_exceeds_pipe_capacity_without_deadlock (test_shell.Tests.test_pipeline_exceeds_pipe_capacity_without_deadlock) ... ok
+test_quotes_escaping_empty_arguments_and_literal_operators (test_shell.Tests.test_quotes_escaping_empty_arguments_and_literal_operators) ... ok
+test_redirection_order (test_shell.Tests.test_redirection_order) ... ok
+test_redirections_append_stderr_and_builtin_fd_restore (test_shell.Tests.test_redirections_append_stderr_and_builtin_fd_restore) ... ok
+test_unsupported_operators_fail_instead_of_becoming_redirection_paths (test_shell.Tests.test_unsupported_operators_fail_instead_of_becoming_redirection_paths) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.188s
+
+OK
+
+WebAssembly core checks (Node)
+$ node scripts/test_browser.mjs
+unix-shell: 7 WebAssembly behavior checks passed (actual C core; Node runtime).

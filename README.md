@@ -4,7 +4,11 @@ A Unix shell built around a quote-aware lexer, pipeline parser, fork/exec and ex
 
 [Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Captured demo](docs/demo.txt)
 
-![Captured real run, rendered as a generated transcript figure](docs/assets/demo.png)
+[Live browser lab](https://unix-shell.pages.dev) · [Proof and screenshots](docs/PROOF.md) · [Deployment](docs/DEPLOYMENT.md)
+
+![Actual Chrome screenshot of the live C/WebAssembly lab](docs/assets/browser-demo.png)
+
+Runs the actual C lexer/parser and displays argv, pipeline stages and ordered file-descriptor redirections. It deliberately does not execute commands or emulate fork/exec.
 
 ## Build and run
 
@@ -38,4 +42,4 @@ Original implementation for this project; protocol and operating-system semantic
 - [fork](https://pubs.opengroup.org/onlinepubs/9799919799/functions/fork.html)
 - [dup2](https://pubs.opengroup.org/onlinepubs/9799919799/functions/dup2.html)
 
-MIT-licensed code. No upstream server, cache or shell implementation was copied. These native programs require OS sockets/processes and are not Cloudflare Pages applications.
+MIT-licensed code. No upstream server, cache or shell implementation was copied. The native executable requires POSIX APIs; the linked Cloudflare lab runs its C core through WebAssembly with the scope described above.
