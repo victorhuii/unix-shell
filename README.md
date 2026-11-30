@@ -4,7 +4,7 @@ A Unix shell built around a quote-aware lexer, pipeline parser, fork/exec and ex
 
 [Architecture](docs/ARCHITECTURE.md) · [Design choices](docs/DECISIONS.md) · [Portfolio](docs/PORTFOLIO.md) · [Captured demo](docs/demo.txt)
 
-![Generated verification summary](docs/assets/verification.svg)
+![Captured real run, rendered as a generated transcript figure](docs/assets/demo.png)
 
 ## Build and run
 
